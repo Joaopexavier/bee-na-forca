@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Béé na Forca!</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div class="brand">Béé na Forca!</div>
+    <div class="pills">
+      <span class="pill hidden" id="pRound">Rodada 1/3</span>
+      <span class="pill" id="pScore">Salvas: 0</span>
+      <span class="pill" id="pLives">Vidas: 6</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn" id="btnSettings" title="Editar palavras" aria-label="Editar palavras"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
+      <button class="iconbtn" id="btnFull" title="Tela cheia" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <section class="title" id="scrTitle">
+    <div>
+      <h1>Béé na<br>Forca!</h1>
+      <p>Será que vocês conseguem salvar a Béé?</p>
+      <button class="big" id="btnStart">Jogar</button>
+      <button class="linkbtn" id="btnEdit2">Editar palavras</button>
+    </div>
+    <img src="/img/title.webp" alt="A ovelha Béé assustada ao lado da forca">
+  </section>
+
+  <!-- Game -->
+  <section class="game hidden" id="scrGame">
+    <div class="gallows" id="gallows"><img id="gImg" alt="Forca"></div>
+    <div class="right">
+      <div class="hint" id="hint"></div>
+      <div class="word" id="word"></div>
+      <div class="wrongs" id="wrongs"></div>
+      <div class="kb" id="kb"></div>
+      <div class="actions">
+                <button class="small" id="btnSkip">Pular palavra</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="final hidden" id="scrFinal">
+    <div>
+      <h2 id="fTitle">Fim de jogo!</h2>
+      <p id="fText"></p>
+      <button class="big" id="btnAgain">Jogar de novo</button>
+    </div>
+  </section>
+</div>
+
+<!-- Win -->
+<div class="win hidden" id="ovWin">
+  <div class="card">
+    <h2>Béé salva! 🐑</h2>
+    <p>Vocês acertaram a palavra:</p>
+    <div class="reveal" id="winWord"></div>
+    <button class="big" id="btnNextW">Próxima palavra</button>
+  </div>
+</div>
+
+<!-- Game over (Minecraft-style, like the slide) -->
+<div class="over hidden" id="ovOver">
+  <div class="wrap">
+    <img src="/img/st6.webp" alt="Béé na forca">
+    <div class="mc">
+      <h2>Game Over!</h2>
+      <div class="sub">A Béé foi enforcada</div>
+      <div class="sub score">Score: <b id="ovScore">0</b></div>
+      <div class="shown" id="ovWord"></div>
+      <button class="mcbtn" id="btnNextL">Próxima palavra</button>
+      <button class="mcbtn" id="btnHome">Title Screen</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h3>Palavras do jogo</h3>
+  <p class="muted">Cada linha é uma rodada. Acentos e Ç são aceitos (no teclado contam como a letra simples).</p>
+  <div id="wlist"></div>
+  <button class="small" id="btnAdd">+ Adicionar palavra</button>
+  <div class="dfoot">
+    <button class="small" id="btnReset">Restaurar padrão</button>
+    <div style="display:flex;gap:8px">
+      <button class="small" id="btnCancel">Cancelar</button>
+      <button class="small" id="btnSave" style="background:#fff">Salvar e reiniciar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/js/game.js"></script>
+</body>
+</html>
